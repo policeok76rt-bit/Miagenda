@@ -1,0 +1,54 @@
+name: Mi Agenda 2.0 - Integración continua
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: miagenda-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests-docker:
+    name: Tests de contactos y compilación en Docker
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Descargar el repositorio Git
+        uses: actions/checkout@v7
+
+      - name: Construir la imagen de pruebas
+        run: docker build --tag miagenda-ci .
+
+      - name: Ejecutar tests y compilar los APK
+        run: |
+          docker create --name miagenda-tests miagenda-ci
+          docker start --attach miagenda-tests
+          exit "$(docker inspect miagenda-tests --format='{{.State.ExitCode}}')"
+
+      - name: Recuperar informes aunque fallen los tests
+        if: always()
+        run: |
+          mkdir -p resultados
+          if docker container inspect miagenda-tests > /dev/null 2>&1; then
+            docker cp miagenda-tests:/workspace/app/build/reports resultados/ || true
+            docker cp miagenda-tests:/workspace/app/build/test-results resultados/ || true
+            docker cp miagenda-tests:/workspace/app/build/outputs resultados/ || true
+          fi
+
+      - name: Guardar informes y APK como artefactos
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: miagenda-resultados
+          path: resultados/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Limpiar el contenedor
+        if: always()
+        run: docker rm -f miagenda-tests || true

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MiAgenda 2.0</string>
+    <string name="contador_contactos">Contactos mostrados: %1$d</string>
+    <string name="contador_no_disponible">Contactos no disponibles</string>
+    <string name="solo_favoritos">Solo favoritos</string>
+    <string name="anadir">Añadir contacto</string>
+    <string name="nuevo_contacto">Nuevo contacto</string>
+    <string name="editar_contacto">Editar contacto</string>
+    <string name="detalle_contacto">Detalle del contacto</string>
+    <string name="nombre">Nombre</string>
+    <string name="telefono">Teléfono (9 dígitos)</string>
+    <string name="telefono_etiqueta">Teléfono</string>
+    <string name="email">Email (opcional)</string>
+    <string name="email_etiqueta">Email</string>
+    <string name="categoria">Categoría</string>
+    <string name="notas">Notas (opcionales)</string>
+    <string name="notas_etiqueta">Notas</string>
+    <string name="identificador">Identificador</string>
+    <string name="favorito">Favorito</string>
+    <string name="guardar">Guardar</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="sin_email">Sin email</string>
+    <string name="sin_notas">Sin notas</string>
+    <string name="error_nombre">Escribe un nombre</string>
+    <string name="error_telefono">El teléfono debe tener exactamente 9 dígitos</string>
+    <string name="error_email">El formato del correo electrónico no es válido</string>
+    <string name="editar">Editar</string>
+    <string name="eliminar">Eliminar</string>
+    <string name="contacto_eliminado">Contacto eliminado</string>
+    <string name="contacto_guardado">Contacto guardado</string>
+    <string name="confirmar_eliminacion">¿Quieres eliminar a %1$s?</string>
+    <string name="si">Sí</string>
+    <string name="no">No</string>
+    <string name="sin_marcador">No hay una aplicación de teléfono disponible</string>
+    <string name="sin_app_correo">No hay una aplicación de correo disponible</string>
+    <string name="llamar">Llamar</string>
+    <string name="correo">Enviar correo</string>
+    <string name="buscar">Buscar</string>
+    <string name="buscar_nombre">Buscar por nombre</string>
+    <string name="sin_resultados">No hay contactos para esta búsqueda o filtro. Puedes añadir uno nuevo.</string>
+    <string name="error_persistencia">No se ha podido acceder a los contactos. Comprueba el espacio del dispositivo y vuelve a intentarlo.</string>
+    <string name="contacto_no_encontrado">Este contacto ya no existe o no se ha indicado un identificador válido.</string>
+    <string name="cargando">Cargando contactos</string>
+    <string name="reintentar">Reintentar</string>
+    <string name="ajustes">Ajustes</string>
+    <string name="ordenar">Ordenar</string>
+    <string name="orden_nombre">Por nombre</string>
+    <string name="orden_categoria">Por categoría</string>
+    <string name="orden_predeterminado">Orden por defecto</string>
+    <string name="confirmar_borrado">Confirmar antes de eliminar</string>
+    <string name="explicacion_confirmacion">Este ajuste se aplica al eliminar desde la lista. Desde el detalle se pide confirmación siempre.</string>
+    <string name="ajustes_guardados">Los cambios se guardan automáticamente.</string>
+    <string-array name="categorias">
+        <item>Familia</item><item>Amigos</item><item>Trabajo</item><item>Otros</item>
+    </string-array>
+    <string-array name="ordenes">
+        <item>@string/orden_nombre</item><item>@string/orden_categoria</item>
+    </string-array>
+</resources>

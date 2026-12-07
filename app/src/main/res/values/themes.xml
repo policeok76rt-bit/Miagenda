@@ -1,0 +1,4 @@
+<resources>
+    <style name="Base.Theme.MiAgenda" parent="Theme.Material3.DayNight.NoActionBar" />
+    <style name="Theme.MiAgenda" parent="Base.Theme.MiAgenda" />
+</resources>

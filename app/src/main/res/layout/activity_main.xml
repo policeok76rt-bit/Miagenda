@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/raiz" android:layout_width="match_parent" android:layout_height="match_parent">
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/barra" android:layout_width="0dp" android:layout_height="?attr/actionBarSize"
+        app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+    <EditText
+        android:id="@+id/campoBusqueda" android:layout_width="0dp" android:layout_height="wrap_content"
+        android:layout_marginStart="16dp" android:layout_marginEnd="8dp" android:minHeight="48dp"
+        android:hint="@string/buscar_nombre" android:inputType="textPersonName" android:singleLine="true"
+        android:importantForAutofill="no" android:imeOptions="actionDone"
+        app:layout_constraintTop_toBottomOf="@id/barra" app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/botonBuscar" />
+    <Button
+        android:id="@+id/botonBuscar" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="@string/buscar" android:layout_marginEnd="16dp"
+        app:layout_constraintTop_toTopOf="@id/campoBusqueda" app:layout_constraintEnd_toEndOf="parent" />
+    <androidx.appcompat.widget.SwitchCompat
+        android:id="@+id/switchFavoritos" android:layout_width="0dp" android:layout_height="wrap_content"
+        android:minHeight="48dp" android:layout_marginHorizontal="16dp" android:text="@string/solo_favoritos"
+        app:layout_constraintTop_toBottomOf="@id/campoBusqueda" app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+    <androidx.compose.ui.platform.ComposeView
+        android:id="@+id/composeList"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toBottomOf="@id/switchFavoritos"
+        app:layout_constraintBottom_toTopOf="@id/botonAnadir"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+    <Button android:id="@+id/botonAnadir" android:layout_width="0dp" android:layout_height="wrap_content"
+        android:layout_margin="16dp" android:text="@string/anadir"
+        app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

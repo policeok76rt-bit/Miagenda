@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:title="@string/ordenar">
+        <menu>
+            <group android:checkableBehavior="single">
+                <item android:id="@+id/ordenNombre" android:title="@string/orden_nombre" />
+                <item android:id="@+id/ordenCategoria" android:title="@string/orden_categoria" />
+            </group>
+        </menu>
+    </item>
+    <item android:id="@+id/accionAjustes" android:title="@string/ajustes" />
+</menu>
